@@ -12,10 +12,11 @@
   --text-main: #F5F0E6;       /* 아이보리 */
   --text-sub: #C1C5CC;        /* 밝은 회색 */
 
-  /* [참고: 밝은 톤을 원할 경우 아래 주석을 참고해 변경하세요]
+  /* [참고: 추가 색상 조합]
   --bg-color: #FAF9F6;        (아이보리/오프화이트)
   --surface-color: #FFFFFF;   (순백색 카드 배경)
-  --primary-color: #E07A5F;   (테라코타/오렌지)
+  --primary-color: #A47551;   /* 강조 색상: 우드 브라운 */
+  --primary-color: #E8D5B7;   /* 강조 색상: 밝은 베이지 */
   --secondary-color: #3D405B; (딥 네이비)
   --text-main: #222222;
   --text-sub: #666666;
