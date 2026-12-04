@@ -103,10 +103,6 @@ body {
     outline: none;
 }
 
-.search-section select {
-    cursor: pointer;
-}
-
 .search-section select:focus,
 .search-section input[list]:focus {
     border-color: #52766B;
@@ -116,7 +112,7 @@ body {
     color: #778481;
     font-size: 12px;
     line-height: 1.5;
-    margin: 8px 0 18px;
+    margin: 8px 0 0;
 }
 
 /* ========================================
@@ -144,7 +140,7 @@ body {
    7. TAG FILTER
 ======================================== */
 .tag-section {
-    margin-bottom: 15px;
+    margin-bottom: 25px;
 }
 
 .tag-list {
@@ -323,18 +319,42 @@ body:has(#name-filter option[value="mai-tai"]:checked) .cocktail-card:not([data-
 
 /* ========================================
    15. TAG FILTER LOGIC
+   Multiple selections are combined as AND.
 ======================================== */
 body:has(#tag-refreshing:checked) .cocktail-card:not([data-tags~="refreshing"]),
 body:has(#tag-sweet:checked) .cocktail-card:not([data-tags~="sweet"]),
 body:has(#tag-sour:checked) .cocktail-card:not([data-tags~="sour"]),
+body:has(#tag-bitter:checked) .cocktail-card:not([data-tags~="bitter"]),
+body:has(#tag-rich:checked) .cocktail-card:not([data-tags~="rich"]),
+body:has(#tag-low-alcohol:checked) .cocktail-card:not([data-tags~="low-alcohol"]),
+body:has(#tag-medium-alcohol:checked) .cocktail-card:not([data-tags~="medium-alcohol"]),
+body:has(#tag-high-alcohol:checked) .cocktail-card:not([data-tags~="high-alcohol"]),
 body:has(#tag-fruity:checked) .cocktail-card:not([data-tags~="fruity"]),
-body:has(#tag-strong:checked) .cocktail-card:not([data-tags~="strong"]),
-body:has(#tag-bitter:checked) .cocktail-card:not([data-tags~="bitter"]) {
+body:has(#tag-carbonated:checked) .cocktail-card:not([data-tags~="carbonated"]),
+body:has(#tag-herbal:checked) .cocktail-card:not([data-tags~="herbal"]),
+body:has(#tag-coffee:checked) .cocktail-card:not([data-tags~="coffee"]),
+body:has(#tag-classic:checked) .cocktail-card:not([data-tags~="classic"]),
+body:has(#tag-citrus:checked) .cocktail-card:not([data-tags~="citrus"]) {
     display: none;
 }
 
 /* ========================================
-   16. TABLET RESPONSIVE
+   16. TAG GROUPS
+======================================== */
+.tag-group {
+    margin: 18px 0 22px;
+}
+
+.tag-group h4 {
+    color: #778481;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   18. TABLET RESPONSIVE
 ======================================== */
 @media (max-width: 800px) {
     .cocktail-grid {
@@ -347,7 +367,7 @@ body:has(#tag-bitter:checked) .cocktail-card:not([data-tags~="bitter"]) {
 }
 
 /* ========================================
-   17. MOBILE RESPONSIVE
+   19. MOBILE RESPONSIVE
 ======================================== */
 @media (max-width: 480px) {
     .header-label {
@@ -369,4 +389,23 @@ body:has(#tag-bitter:checked) .cocktail-card:not([data-tags~="bitter"]) {
     .cocktail-info {
         padding: 12px;
     }
+}
+
+
+/* ========================================
+   16. FOOTER
+======================================== */
+.footer {
+    width: 100%;
+    padding: 28px 20px;
+    text-align: center;
+    background-color: #182D35;
+    color: #FFFFFF;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-align: center;
 }
