@@ -1,23 +1,14 @@
-
 <!-- ini -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Cocktail Guide</title>
-
-    <!-- CSS 연결 -->
     <link rel="stylesheet" href="css/ini.css">
-
 </head>
-
 <body>
-
-    <!-- =========================
-         HEADER
-    ========================== -->
+    <!-- HEADER -->
     <header class="header">
         <div class="header-inner">
             <h1 class="logo">COCKTAIL GUIDE</h1>
@@ -25,365 +16,366 @@
         </div>
     </header>
 
-
-    <!-- =========================
-         MAIN
-    ========================== -->
+    <!-- MAIN -->
     <main class="main-container">
-
-        <!-- 메인 소개 -->
         <section class="hero">
             <p class="eyebrow">DISCOVER YOUR DRINK</p>
-
             <h2>Find Your Perfect Cocktail.</h2>
-
             <p>Discover drinks that match your taste.</p>
         </section>
 
-
-        <!-- =========================
-             FILTER AREA
-        ========================== -->
-
+        <!-- FILTER AREA -->
         <form class="filter-section">
-
-            <!-- 이름 선택 필터 -->
             <section class="search-section">
+                <label for="cocktail-search">Type a Cocktail Name</label>
+                <input type="text" id="cocktail-search" name="cocktail-search"
+                       list="cocktail-suggestions" placeholder="예: Mojito" autocomplete="off">
+                <datalist id="cocktail-suggestions">
+                    <option value="Mojito"></option>
+                    <option value="Margarita"></option>
+                    <option value="Cosmopolitan"></option>
+                    <option value="French Connection"></option>
+                    <option value="Piña Colada"></option>
+                    <option value="Sex on the Beach"></option>
+                    <option value="Long Island Iced Tea"></option>
+                    <option value="Moscow Mule"></option>
+                    <option value="Gin Fizz"></option>
+                    <option value="Aperol Spritz"></option>
+                    <option value="Old Fashioned"></option>
+                    <option value="Whiskey Sour"></option>
+                    <option value="Negroni"></option>
+                    <option value="Espresso Martini"></option>
+                    <option value="Manhattan"></option>
+                    <option value="Daiquiri"></option>
+                    <option value="Tom Collins"></option>
+                    <option value="White Russian"></option>
+                    <option value="Tequila Sunrise"></option>
+                    <option value="Mai Tai"></option>
+                </datalist>
+                <p class="search-hint">
+                    입력창은 칵테일 이름 자동완성을 제공합니다.
+                    카드 필터링은 아래 목록에서 이름을 선택해 주세요.
+                </p>
 
-                <label for="name-filter">
-                    Find by Cocktail Name
-                </label>
-
+                <label for="name-filter">Filter Cocktail List</label>
                 <select id="name-filter" name="name">
                     <option value="all">All Cocktails</option>
                     <option value="mojito">Mojito</option>
                     <option value="margarita">Margarita</option>
                     <option value="cosmopolitan">Cosmopolitan</option>
-                    <option value="gin-tonic">Gin Tonic</option>
-                    <option value="pina-colada">Pina Colada</option>
+                    <option value="french-connection">French Connection</option>
+                    <option value="pina-colada">Piña Colada</option>
+                    <option value="sex-on-the-beach">Sex on the Beach</option>
+                    <option value="long-island-iced-tea">Long Island Iced Tea</option>
+                    <option value="moscow-mule">Moscow Mule</option>
+                    <option value="gin-fizz">Gin Fizz</option>
+                    <option value="aperol-spritz">Aperol Spritz</option>
                     <option value="old-fashioned">Old Fashioned</option>
+                    <option value="whiskey-sour">Whiskey Sour</option>
+                    <option value="negroni">Negroni</option>
+                    <option value="espresso-martini">Espresso Martini</option>
+                    <option value="manhattan">Manhattan</option>
                     <option value="daiquiri">Daiquiri</option>
-                    <option value="blue-lagoon">Blue Lagoon</option>
+                    <option value="tom-collins">Tom Collins</option>
+                    <option value="white-russian">White Russian</option>
+                    <option value="tequila-sunrise">Tequila Sunrise</option>
+                    <option value="mai-tai">Mai Tai</option>
                 </select>
-
             </section>
 
-
-            <!-- 태그 필터 -->
             <section class="tag-section">
-
                 <div class="section-heading">
                     <h3>Explore by Flavor</h3>
                     <span>Multiple Selection</span>
                 </div>
-
                 <div class="tag-list">
-
-                    <label class="tag-option">
-                        <input type="checkbox" id="tag-refreshing">
-                        <span>Refreshing</span>
-                    </label>
-
-                    <label class="tag-option">
-                        <input type="checkbox" id="tag-sweet">
-                        <span>Sweet</span>
-                    </label>
-
-                    <label class="tag-option">
-                        <input type="checkbox" id="tag-sour">
-                        <span>Sour</span>
-                    </label>
-
-                    <label class="tag-option">
-                        <input type="checkbox" id="tag-fruity">
-                        <span>Fruity</span>
-                    </label>
-
-                    <label class="tag-option">
-                        <input type="checkbox" id="tag-strong">
-                        <span>Strong</span>
-                    </label>
-
-                    <label class="tag-option">
-                        <input type="checkbox" id="tag-bitter">
-                        <span>Bitter</span>
-                    </label>
-
+                    <label class="tag-option"><input type="checkbox" id="tag-refreshing"><span>Refreshing</span></label>
+                    <label class="tag-option"><input type="checkbox" id="tag-sweet"><span>Sweet</span></label>
+                    <label class="tag-option"><input type="checkbox" id="tag-sour"><span>Sour</span></label>
+                    <label class="tag-option"><input type="checkbox" id="tag-fruity"><span>Fruity</span></label>
+                    <label class="tag-option"><input type="checkbox" id="tag-strong"><span>Strong</span></label>
+                    <label class="tag-option"><input type="checkbox" id="tag-bitter"><span>Bitter</span></label>
                 </div>
-
             </section>
-
-
-            <!-- 필터 초기화 -->
             <div class="filter-actions">
-                <button type="reset" class="reset-button">
-                    Reset Filters
-                </button>
+                <button type="reset" class="reset-button">Reset Filters</button>
             </div>
-
         </form>
 
-
-        <!-- =========================
-             COCKTAIL LIST
-        ========================== -->
-
+        <!-- COCKTAIL LIST -->
         <section class="cocktail-section">
-
             <div class="section-heading">
                 <h3>Cocktail List</h3>
-                <span>8 Cocktails</span>
+                <span>20 Cocktails</span>
             </div>
-
-
             <div class="cocktail-grid">
-
-
                 <!-- Mojito -->
-                <article class="cocktail-card"
-                    data-name="mojito"
-                    data-tags="refreshing sweet">
-
-                    <div class="cocktail-image">
-                        🍃
-                    </div>
-
+                <article class="cocktail-card" data-name="mojito" data-tags="refreshing sweet">
+                    <div class="cocktail-image">🍃</div>
                     <div class="cocktail-info">
                         <h4>Mojito</h4>
-
-                        <p class="cocktail-description">
-                            A refreshing cocktail with mint and lime.
-                        </p>
-
-                        <p class="ingredients">
-                            Rum, Mint, Lime, Soda
-                        </p>
-
+                        <p class="cocktail-description">A refreshing cocktail with mint and lime.</p>
+                        <p class="ingredients">Rum, Mint, Lime, Soda</p>
                         <div class="card-tags">
                             <span>Refreshing</span>
                             <span>Sweet</span>
                         </div>
                     </div>
-
                 </article>
-
-
                 <!-- Margarita -->
-                <article class="cocktail-card"
-                    data-name="margarita"
-                    data-tags="sour strong">
-
-                    <div class="cocktail-image">
-                        🍋
-                    </div>
-
+                <article class="cocktail-card" data-name="margarita" data-tags="sour strong">
+                    <div class="cocktail-image">🍋</div>
                     <div class="cocktail-info">
                         <h4>Margarita</h4>
-
-                        <p class="cocktail-description">
-                            A classic cocktail with a sour taste.
-                        </p>
-
-                        <p class="ingredients">
-                            Tequila, Lime, Triple Sec
-                        </p>
-
+                        <p class="cocktail-description">A classic cocktail with a sour taste.</p>
+                        <p class="ingredients">Tequila, Lime, Triple Sec</p>
                         <div class="card-tags">
                             <span>Sour</span>
                             <span>Strong</span>
                         </div>
                     </div>
-
                 </article>
-
-
                 <!-- Cosmopolitan -->
-                <article class="cocktail-card"
-                    data-name="cosmopolitan"
-                    data-tags="fruity sweet">
-
-                    <div class="cocktail-image">
-                        🍸
-                    </div>
-
+                <article class="cocktail-card" data-name="cosmopolitan" data-tags="fruity sweet">
+                    <div class="cocktail-image">🍸</div>
                     <div class="cocktail-info">
                         <h4>Cosmopolitan</h4>
-
-                        <p class="cocktail-description">
-                            A fruity cocktail with cranberry flavor.
-                        </p>
-
-                        <p class="ingredients">
-                            Vodka, Cranberry, Lime
-                        </p>
-
+                        <p class="cocktail-description">A fruity cocktail with cranberry flavor.</p>
+                        <p class="ingredients">Vodka, Cranberry Juice, Lime, Triple Sec</p>
                         <div class="card-tags">
                             <span>Fruity</span>
                             <span>Sweet</span>
                         </div>
                     </div>
-
                 </article>
-
-
-                <!-- Gin Tonic -->
-                <article class="cocktail-card"
-                    data-name="gin-tonic"
-                    data-tags="refreshing bitter">
-
-                    <div class="cocktail-image">
-                        🍈
-                    </div>
-
+                <!-- French Connection -->
+                <article class="cocktail-card" data-name="french-connection" data-tags="sweet strong">
+                    <div class="cocktail-image">🥃</div>
                     <div class="cocktail-info">
-                        <h4>Gin Tonic</h4>
-
-                        <p class="cocktail-description">
-                            A simple and refreshing gin cocktail.
-                        </p>
-
-                        <p class="ingredients">
-                            Gin, Tonic Water, Lime
-                        </p>
-
+                        <h4>French Connection</h4>
+                        <p class="cocktail-description">A rich and smooth cocktail combining cognac and amaretto.</p>
+                        <p class="ingredients">Cognac, Amaretto</p>
+                        <div class="card-tags">
+                            <span>Sweet</span>
+                            <span>Strong</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Piña Colada -->
+                <article class="cocktail-card" data-name="pina-colada" data-tags="sweet fruity">
+                    <div class="cocktail-image">🍍</div>
+                    <div class="cocktail-info">
+                        <h4>Piña Colada</h4>
+                        <p class="cocktail-description">A tropical cocktail with coconut and pineapple.</p>
+                        <p class="ingredients">Rum, Coconut Cream, Pineapple Juice</p>
+                        <div class="card-tags">
+                            <span>Sweet</span>
+                            <span>Fruity</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Sex on the Beach -->
+                <article class="cocktail-card" data-name="sex-on-the-beach" data-tags="sweet fruity">
+                    <div class="cocktail-image">🍑</div>
+                    <div class="cocktail-info">
+                        <h4>Sex on the Beach</h4>
+                        <p class="cocktail-description">A fruity cocktail with peach and cranberry notes.</p>
+                        <p class="ingredients">Vodka, Peach Schnapps, Orange Juice, Cranberry Juice</p>
+                        <div class="card-tags">
+                            <span>Sweet</span>
+                            <span>Fruity</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Long Island Iced Tea -->
+                <article class="cocktail-card" data-name="long-island-iced-tea" data-tags="strong sweet">
+                    <div class="cocktail-image">🧊</div>
+                    <div class="cocktail-info">
+                        <h4>Long Island Iced Tea</h4>
+                        <p class="cocktail-description">A strong mixed cocktail balanced with cola and citrus.</p>
+                        <p class="ingredients">Vodka, Gin, Rum, Tequila, Triple Sec, Cola</p>
+                        <div class="card-tags">
+                            <span>Strong</span>
+                            <span>Sweet</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Moscow Mule -->
+                <article class="cocktail-card" data-name="moscow-mule" data-tags="refreshing sour">
+                    <div class="cocktail-image">🫚</div>
+                    <div class="cocktail-info">
+                        <h4>Moscow Mule</h4>
+                        <p class="cocktail-description">A crisp cocktail with ginger beer and lime.</p>
+                        <p class="ingredients">Vodka, Ginger Beer, Lime</p>
                         <div class="card-tags">
                             <span>Refreshing</span>
-                            <span>Bitter</span>
+                            <span>Sour</span>
                         </div>
                     </div>
-
                 </article>
-
-
-                <!-- Pina Colada -->
-                <article class="cocktail-card"
-                    data-name="pina-colada"
-                    data-tags="sweet fruity">
-
-                    <div class="cocktail-image">
-                        🍍
-                    </div>
-
+                <!-- Gin Fizz -->
+                <article class="cocktail-card" data-name="gin-fizz" data-tags="refreshing sour">
+                    <div class="cocktail-image">🍋</div>
                     <div class="cocktail-info">
-                        <h4>Pina Colada</h4>
-
-                        <p class="cocktail-description">
-                            A tropical cocktail with coconut and pineapple.
-                        </p>
-
-                        <p class="ingredients">
-                            Rum, Coconut, Pineapple
-                        </p>
-
+                        <h4>Gin Fizz</h4>
+                        <p class="cocktail-description">A light and fizzy gin cocktail with fresh lemon.</p>
+                        <p class="ingredients">Gin, Lemon Juice, Sugar Syrup, Soda Water</p>
                         <div class="card-tags">
-                            <span>Sweet</span>
+                            <span>Refreshing</span>
+                            <span>Sour</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Aperol Spritz -->
+                <article class="cocktail-card" data-name="aperol-spritz" data-tags="refreshing fruity">
+                    <div class="cocktail-image">🍊</div>
+                    <div class="cocktail-info">
+                        <h4>Aperol Spritz</h4>
+                        <p class="cocktail-description">A sparkling aperitif with bittersweet orange notes.</p>
+                        <p class="ingredients">Aperol, Prosecco, Soda Water</p>
+                        <div class="card-tags">
+                            <span>Refreshing</span>
                             <span>Fruity</span>
                         </div>
                     </div>
-
                 </article>
-
-
                 <!-- Old Fashioned -->
-                <article class="cocktail-card"
-                    data-name="old-fashioned"
-                    data-tags="strong bitter">
-
-                    <div class="cocktail-image">
-                        🥃
-                    </div>
-
+                <article class="cocktail-card" data-name="old-fashioned" data-tags="strong bitter">
+                    <div class="cocktail-image">🥃</div>
                     <div class="cocktail-info">
                         <h4>Old Fashioned</h4>
-
-                        <p class="cocktail-description">
-                            A traditional whiskey-based cocktail.
-                        </p>
-
-                        <p class="ingredients">
-                            Whiskey, Sugar, Bitters
-                        </p>
-
+                        <p class="cocktail-description">A traditional whiskey-based cocktail with bitters.</p>
+                        <p class="ingredients">Whiskey, Sugar, Bitters</p>
                         <div class="card-tags">
                             <span>Strong</span>
                             <span>Bitter</span>
                         </div>
                     </div>
-
                 </article>
-
-
-                <!-- Daiquiri -->
-                <article class="cocktail-card"
-                    data-name="daiquiri"
-                    data-tags="sour refreshing">
-
-                    <div class="cocktail-image">
-                        🍹
+                <!-- Whiskey Sour -->
+                <article class="cocktail-card" data-name="whiskey-sour" data-tags="sour strong">
+                    <div class="cocktail-image">🍋</div>
+                    <div class="cocktail-info">
+                        <h4>Whiskey Sour</h4>
+                        <p class="cocktail-description">A balanced whiskey cocktail with a bright citrus taste.</p>
+                        <p class="ingredients">Whiskey, Lemon Juice, Sugar Syrup</p>
+                        <div class="card-tags">
+                            <span>Sour</span>
+                            <span>Strong</span>
+                        </div>
                     </div>
-
+                </article>
+                <!-- Negroni -->
+                <article class="cocktail-card" data-name="negroni" data-tags="strong bitter">
+                    <div class="cocktail-image">🍷</div>
+                    <div class="cocktail-info">
+                        <h4>Negroni</h4>
+                        <p class="cocktail-description">A bold and bittersweet classic Italian cocktail.</p>
+                        <p class="ingredients">Gin, Campari, Sweet Vermouth</p>
+                        <div class="card-tags">
+                            <span>Strong</span>
+                            <span>Bitter</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Espresso Martini -->
+                <article class="cocktail-card" data-name="espresso-martini" data-tags="strong bitter">
+                    <div class="cocktail-image">☕</div>
+                    <div class="cocktail-info">
+                        <h4>Espresso Martini</h4>
+                        <p class="cocktail-description">A coffee-forward cocktail with a smooth finish.</p>
+                        <p class="ingredients">Vodka, Coffee Liqueur, Espresso</p>
+                        <div class="card-tags">
+                            <span>Strong</span>
+                            <span>Bitter</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Manhattan -->
+                <article class="cocktail-card" data-name="manhattan" data-tags="strong bitter">
+                    <div class="cocktail-image">🍸</div>
+                    <div class="cocktail-info">
+                        <h4>Manhattan</h4>
+                        <p class="cocktail-description">A spirit-forward classic with whiskey and vermouth.</p>
+                        <p class="ingredients">Whiskey, Sweet Vermouth, Bitters</p>
+                        <div class="card-tags">
+                            <span>Strong</span>
+                            <span>Bitter</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Daiquiri -->
+                <article class="cocktail-card" data-name="daiquiri" data-tags="sour refreshing">
+                    <div class="cocktail-image">🍹</div>
                     <div class="cocktail-info">
                         <h4>Daiquiri</h4>
-
-                        <p class="cocktail-description">
-                            A balanced cocktail with rum and lime.
-                        </p>
-
-                        <p class="ingredients">
-                            Rum, Lime, Sugar
-                        </p>
-
+                        <p class="cocktail-description">A balanced cocktail with rum and lime.</p>
+                        <p class="ingredients">Rum, Lime Juice, Sugar</p>
                         <div class="card-tags">
                             <span>Sour</span>
                             <span>Refreshing</span>
                         </div>
                     </div>
-
                 </article>
-
-
-                <!-- Blue Lagoon -->
-                <article class="cocktail-card"
-                    data-name="blue-lagoon"
-                    data-tags="fruity sweet">
-
-                    <div class="cocktail-image">
-                        🩵
-                    </div>
-
+                <!-- Tom Collins -->
+                <article class="cocktail-card" data-name="tom-collins" data-tags="refreshing sour">
+                    <div class="cocktail-image">🥤</div>
                     <div class="cocktail-info">
-                        <h4>Blue Lagoon</h4>
-
-                        <p class="cocktail-description">
-                            A bright blue and fruity cocktail.
-                        </p>
-
-                        <p class="ingredients">
-                            Vodka, Blue Curacao, Lemonade
-                        </p>
-
+                        <h4>Tom Collins</h4>
+                        <p class="cocktail-description">A tall and refreshing gin cocktail with lemon and soda.</p>
+                        <p class="ingredients">Gin, Lemon Juice, Sugar Syrup, Soda Water</p>
                         <div class="card-tags">
-                            <span>Fruity</span>
-                            <span>Sweet</span>
+                            <span>Refreshing</span>
+                            <span>Sour</span>
                         </div>
                     </div>
-
                 </article>
-
-
+                <!-- White Russian -->
+                <article class="cocktail-card" data-name="white-russian" data-tags="sweet strong">
+                    <div class="cocktail-image">🥛</div>
+                    <div class="cocktail-info">
+                        <h4>White Russian</h4>
+                        <p class="cocktail-description">A creamy cocktail combining vodka and coffee liqueur.</p>
+                        <p class="ingredients">Vodka, Coffee Liqueur, Cream</p>
+                        <div class="card-tags">
+                            <span>Sweet</span>
+                            <span>Strong</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Tequila Sunrise -->
+                <article class="cocktail-card" data-name="tequila-sunrise" data-tags="sweet fruity">
+                    <div class="cocktail-image">🌅</div>
+                    <div class="cocktail-info">
+                        <h4>Tequila Sunrise</h4>
+                        <p class="cocktail-description">A colorful tequila cocktail with orange and grenadine.</p>
+                        <p class="ingredients">Tequila, Orange Juice, Grenadine</p>
+                        <div class="card-tags">
+                            <span>Sweet</span>
+                            <span>Fruity</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Mai Tai -->
+                <article class="cocktail-card" data-name="mai-tai" data-tags="sour strong">
+                    <div class="cocktail-image">🍹</div>
+                    <div class="cocktail-info">
+                        <h4>Mai Tai</h4>
+                        <p class="cocktail-description">A rum-based tropical cocktail with citrus and almond notes.</p>
+                        <p class="ingredients">Rum, Orange Curaçao, Lime Juice, Orgeat Syrup</p>
+                        <div class="card-tags">
+                            <span>Sour</span>
+                            <span>Strong</span>
+                        </div>
+                    </div>
+                </article>
             </div>
-
         </section>
-
     </main>
 
-
-    <!-- =========================
-         FOOTER
-    ========================== -->
+    <!-- FOOTER -->
     <footer class="footer">
         <p>COCKTAIL GUIDE PROJECT</p>
     </footer>
-
 </body>
 </html>
