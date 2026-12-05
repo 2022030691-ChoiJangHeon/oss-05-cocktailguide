@@ -1,93 +1,16 @@
 <!DOCTYPE html>
 <html lang="ko">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cocktail Menu</title>
-
-  <!-- CSS 연결 -->
-  <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-  <div>
-    <!--초기화면 닻-->
-  </div>
-
-  <!--태그 선택을 통한 필터링-->
-  <section class="search-section">
-    <input type="text" id="tagSearchInput" placeholder="태그로 검색 (예: 달콤함, 낮은도수, 탄산, 클래식)">
-  </section>
-
-  <!---이름 검색창-->
-
-  <!---랜덤 선택 버튼-->
-
-  <!--각 메뉴별 리스트업-->
-  <section id="cocktailList" class="cocktail-grid"></section>
-
-  <script>
-    const subMenuFiles = [
-      'pages/moj.html', 'pages/mar.html', 'pages/cos.html', 'pages/pin.html',
-      'pages/sex.html', 'pages/fre.html', 'pages/lon.html', 'pages/mos.html',
-      'pages/gin.html', 'pages/ape.html', 'pages/old.html', 'pages/whi.html',
-      'pages/neg.html', 'pages/esp.html', 'pages/man.html', 'pages/dai.html',
-      'pages/joh.html', 'pages/bla.html', 'pages/teq.html', 'pages/mai.html'
-    ];
-
-    let allCocktails = [];
-
-    async function loadSubMenus() {
-      const results = await Promise.all(
-        subMenuFiles.map(async (filePath) => {
-          const res = await fetch(filePath);
-          const html = await res.text();
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-
-          const title = doc.querySelector('title')?.textContent || filePath;
-          const metaTags = doc.querySelector('meta[name="tags"]')?.getAttribute('content') || '';
-          const tags = metaTags.split(',').map((t) => t.trim()).filter(Boolean);
-
-          return { filePath, title, tags };
-        })
-      );
-
-      allCocktails = results;
-      renderList(allCocktails);
-    }
-
-    function renderList(items) {
-      const container = document.getElementById('cocktailList');
-      if (items.length === 0) {
-        container.innerHTML = '<p>일치하는 태그의 칵테일이 없습니다.</p>';
-        return;
-      }
-
-      container.innerHTML = items.map((item) => `
-        <article class="cocktail-card">
-          <h3><a href="${item.filePath}">${item.title}</a></h3>
-          <div class="card-tags">
-            ${item.tags.map((tag) => `<span class="tag">#${tag}</span>`).join(' ')}
-          </div>
-        </article>
-      `).join('');
-    }
-
-    document.getElementById('tagSearchInput').addEventListener('input', (e) => {
-      const keyword = e.target.value.trim();
-      if (!keyword) {
-        renderList(allCocktails);
-        return;
-      }
-
-      const filtered = allCocktails.filter((cocktail) =>
-        cocktail.tags.some((tag) => tag.includes(keyword))
-      );
-      renderList(filtered);
-    });
-
-    loadSubMenus();
-  </script>
-</body>
+  <meta charset="UTF-8">  
+  <head>
+    <div>
+      <!-초기화면 닺>
+    </div>
+  </head>
+    
+  <body>
+    <!-태그 선택을 통한 필터링>
+    <!-이름 검색창>
+    <!-랜덤 선택 버튼>
+    <!-각 메뉴벌 리스트업>
+  </body>
 </html>
