@@ -1,14 +1,32 @@
-<!-- ini -->
+
+<!--
+    Cocktail Guide - 초기 화면
+    목적: 사용자가 칵테일 이름과 특징을 검색하고,
+          원하는 칵테일을 쉽게 찾을 수 있도록 구성한 메인 페이지
+-->
+
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
+    <!-- 문서의 기본 설정 -->
     <meta charset="UTF-8">
+
+    <!-- 모바일 기기에서도 화면 크기에 맞게 표시하기 위한 설정 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cocktail Guide</title>
+
+    <!-- 초기 화면 전용 CSS 파일 연결 -->
     <link rel="stylesheet" href="css/ini.css">
 </head>
+
 <body>
-    <!-- HEADER -->
+
+    <!-- =========================================
+         1. HEADER
+         웹페이지 상단 제목 및 프로젝트 이름 표시
+    ========================================== -->
     <header class="header">
         <div class="header-inner">
             <h1 class="logo">COCKTAIL GUIDE</h1>
@@ -16,20 +34,49 @@
         </div>
     </header>
 
-    <!-- MAIN -->
+
+    <!-- =========================================
+         2. MAIN
+         웹페이지의 주요 콘텐츠 영역
+    ========================================== -->
     <main class="main-container">
+
+        <!-- 메인 소개 문구 -->
         <section class="hero">
             <p class="eyebrow">DISCOVER YOUR DRINK</p>
             <h2>Find Your Perfect Cocktail.</h2>
             <p>Discover drinks that match your taste.</p>
         </section>
 
-        <!-- FILTER AREA -->
+
+        <!-- =========================================
+             3. FILTER AREA
+             칵테일 이름 및 태그를 이용한 검색 영역
+        ========================================== -->
         <form class="filter-section">
+
+            <!-- 3-1. 칵테일 이름 검색 -->
             <section class="search-section">
+
                 <label for="cocktail-search">Type a Cocktail Name</label>
-                <input type="text" id="cocktail-search" name="cocktail-search"
-                       list="cocktail-suggestions" placeholder="예: Mojito" autocomplete="off">
+
+                <!--
+                    이름 자동완성 입력창
+                    - 사용자가 칵테일 이름을 입력할 수 있음
+                    - list 속성을 통해 datalist와 연결
+                    - autocomplete="off"로 브라우저 자체 자동완성 비활성화
+                -->
+                <input type="text" id="cocktail-search"
+                       name="cocktail-search"
+                       list="cocktail-suggestions"
+                       placeholder="예: Mojito"
+                       autocomplete="off">
+
+                <!--
+                    자동완성 후보 목록
+                    - datalist 내부에 등록된 칵테일 이름을 추천
+                    - 실제 카드 필터링은 아래 select 요소가 담당
+                -->
                 <datalist id="cocktail-suggestions">
                     <option value="Mojito"></option>
                     <option value="Margarita"></option>
@@ -52,11 +99,22 @@
                     <option value="Tequila Sunrise"></option>
                     <option value="Mai Tai"></option>
                 </datalist>
+
                 <p class="search-hint">
                     검색창은 칵테일 이름 자동완성을 제공합니다. 아래 메뉴에서 이름을 선택하면 해당 칵테일만 볼 수 있습니다.
                 </p>
 
+
+                <!-- 3-2. 칵테일 이름 선택 필터 -->
                 <label for="name-filter">Filter Cocktail List</label>
+
+                <!--
+                    select 요소를 이용한 이름별 필터
+                    - 각 option의 value는 칵테일 카드의 data-name과 연결됨
+                    - All Cocktails 선택 시 전체 목록 표시
+                    - 개별 칵테일 선택 시 해당 카드만 표시
+                    - 실제 필터링 조건은 CSS 파일(ini.css)에서 구현
+                -->
                 <select id="name-filter" name="name">
                     <option value="all">All Cocktails</option>
                     <option value="mojito">Mojito</option>
@@ -82,60 +140,175 @@
                 </select>
             </section>
 
-                        <section class="tag-section">
+
+            <!-- =========================================
+                 3-3. 태그 기반 필터
+                 맛, 알코올 도수, 특징에 따라 칵테일 분류
+            ========================================== -->
+            <section class="tag-section">
+
                 <div class="section-heading">
                     <h3>Explore by Category</h3>
                     <span>Multiple Selection</span>
                 </div>
+
+
+                <!-- 맛(Taste) 기준 분류 -->
                 <div class="tag-group">
                     <h4>Taste</h4>
+
                     <div class="tag-list">
-                        <label class="tag-option"><input type="checkbox" id="tag-refreshing"><span>Refreshing</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-sweet"><span>Sweet</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-sour"><span>Sour</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-bitter"><span>Bitter</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-rich"><span>Rich</span></label>
+
+                        <!-- 체크박스의 id는 CSS 필터 조건과 연결됨 -->
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-refreshing">
+                            <span>Refreshing</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-sweet">
+                            <span>Sweet</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-sour">
+                            <span>Sour</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-bitter">
+                            <span>Bitter</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-rich">
+                            <span>Rich</span>
+                        </label>
+
                     </div>
                 </div>
+
+
+                <!-- 알코올 도수(Alcohol Level) 기준 분류 -->
                 <div class="tag-group">
                     <h4>Alcohol Level</h4>
+
                     <div class="tag-list">
-                        <label class="tag-option"><input type="checkbox" id="tag-low-alcohol"><span>Low Alcohol</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-medium-alcohol"><span>Medium Alcohol</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-high-alcohol"><span>High Alcohol</span></label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-low-alcohol">
+                            <span>Low Alcohol</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-medium-alcohol">
+                            <span>Medium Alcohol</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-high-alcohol">
+                            <span>High Alcohol</span>
+                        </label>
+
                     </div>
                 </div>
+
+
+                <!-- 특징(Characteristics) 기준 분류 -->
                 <div class="tag-group">
                     <h4>Characteristics</h4>
+
                     <div class="tag-list">
-                        <label class="tag-option"><input type="checkbox" id="tag-fruity"><span>Fruity</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-carbonated"><span>Carbonated</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-herbal"><span>Herbal</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-coffee"><span>Coffee</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-classic"><span>Classic</span></label>
-                        <label class="tag-option"><input type="checkbox" id="tag-citrus"><span>Citrus</span></label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-fruity">
+                            <span>Fruity</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-carbonated">
+                            <span>Carbonated</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-herbal">
+                            <span>Herbal</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-coffee">
+                            <span>Coffee</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-classic">
+                            <span>Classic</span>
+                        </label>
+
+                        <label class="tag-option">
+                            <input type="checkbox" id="tag-citrus">
+                            <span>Citrus</span>
+                        </label>
+
                     </div>
                 </div>
+
             </section>
+
+
+            <!-- 3-4. 필터 초기화 버튼 -->
             <div class="filter-actions">
-                <button type="reset" class="reset-button">Reset Filters</button>
+
+                <!--
+                    reset 버튼
+                    - form 내부의 입력 요소를 초기 상태로 되돌림
+                    - 선택한 이름 및 태그 필터를 초기화
+                -->
+                <button type="reset" class="reset-button">
+                    Reset Filters
+                </button>
+
             </div>
+
         </form>
 
-        <!-- COCKTAIL LIST -->
+
+        <!-- =========================================
+             4. COCKTAIL LIST
+             총 20종의 칵테일 카드 표시 영역
+        ========================================== -->
         <section class="cocktail-section">
+
             <div class="section-heading">
                 <h3>Cocktail List</h3>
                 <span>20 Cocktails</span>
             </div>
+
+            <!--
+                칵테일 카드 전체를 담는 Grid 영역
+                - CSS Grid를 이용하여 카드를 배치
+                - 각 카드에는 data-name과 data-tags 속성을 부여
+                - CSS가 해당 속성과 체크박스 상태를 이용해 필터링
+            -->
             <div class="cocktail-grid">
-                <!-- Mojito -->
-                <article class="cocktail-card" data-name="mojito" data-tags="refreshing sweet medium-alcohol carbonated herbal citrus">
-                    <div class="cocktail-image"><img src="images/mojito.jpg" alt="Mojito"></div>
+
+
+                <!-- =====================================
+                     4-1. Mojito
+                ====================================== -->
+                <article class="cocktail-card"
+                         data-name="mojito"
+                         data-tags="refreshing sweet medium-alcohol carbonated herbal citrus">
+
+                    <div class="cocktail-image">
+                        <img src="images/mojito.jpg" alt="Mojito">
+                    </div>
+
                     <div class="cocktail-info">
                         <h4>Mojito</h4>
                         <p class="cocktail-description">A refreshing cocktail with mint and lime.</p>
                         <p class="ingredients">Rum, Mint, Lime, Soda</p>
+
                         <div class="card-tags">
                             <span>Refreshing</span>
                             <span>Sweet</span>
@@ -146,6 +319,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Margarita -->
                 <article class="cocktail-card" data-name="margarita" data-tags="sour medium-alcohol classic citrus">
                     <div class="cocktail-image"><img src="images/margarita.jpg" alt="Margarita"></div>
@@ -161,6 +336,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Cosmopolitan -->
                 <article class="cocktail-card" data-name="cosmopolitan" data-tags="fruity medium-alcohol citrus">
                     <div class="cocktail-image"><img src="images/cosmopolitan.jpg" alt="Cosmopolitan"></div>
@@ -175,6 +352,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- French Connection -->
                 <article class="cocktail-card" data-name="french-connection" data-tags="rich high-alcohol classic">
                     <div class="cocktail-image"><img src="images/french-connection.jpg" alt="French Connection"></div>
@@ -189,6 +368,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Piña Colada -->
                 <article class="cocktail-card" data-name="pina-colada" data-tags="sweet medium-alcohol fruity">
                     <div class="cocktail-image"><img src="images/pina-colada.jpg" alt="Piña Colada"></div>
@@ -203,6 +384,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Sex on the Beach -->
                 <article class="cocktail-card" data-name="sex-on-the-beach" data-tags="sweet medium-alcohol fruity">
                     <div class="cocktail-image"><img src="images/sex-on-the-beach.jpg" alt="Sex on the Beach"></div>
@@ -217,6 +400,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Long Island Iced Tea -->
                 <article class="cocktail-card" data-name="long-island-iced-tea" data-tags="sweet high-alcohol citrus">
                     <div class="cocktail-image"><img src="images/long-island-iced-tea.jpg" alt="Long Island Iced Tea"></div>
@@ -231,6 +416,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Moscow Mule -->
                 <article class="cocktail-card" data-name="moscow-mule" data-tags="refreshing medium-alcohol carbonated citrus">
                     <div class="cocktail-image"><img src="images/moscow-mule.jpg" alt="Moscow Mule"></div>
@@ -246,6 +433,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Gin Fizz -->
                 <article class="cocktail-card" data-name="gin-fizz" data-tags="refreshing sour medium-alcohol carbonated classic citrus">
                     <div class="cocktail-image"><img src="images/gin-fizz.jpg" alt="Gin Fizz"></div>
@@ -263,6 +452,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Aperol Spritz -->
                 <article class="cocktail-card" data-name="aperol-spritz" data-tags="bitter low-alcohol carbonated citrus">
                     <div class="cocktail-image"><img src="images/aperol-spritz.jpg" alt="Aperol Spritz"></div>
@@ -278,6 +469,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Old Fashioned -->
                 <article class="cocktail-card" data-name="old-fashioned" data-tags="bitter rich high-alcohol classic">
                     <div class="cocktail-image"><img src="images/old-fashioned.jpg" alt="Old Fashioned"></div>
@@ -293,6 +486,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Whiskey Sour -->
                 <article class="cocktail-card" data-name="whiskey-sour" data-tags="sour medium-alcohol classic citrus">
                     <div class="cocktail-image"><img src="images/whiskey-sour.jpg" alt="Whiskey Sour"></div>
@@ -308,6 +503,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Negroni -->
                 <article class="cocktail-card" data-name="negroni" data-tags="bitter high-alcohol classic">
                     <div class="cocktail-image"><img src="images/negroni.jpg" alt="Negroni"></div>
@@ -322,6 +519,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Espresso Martini -->
                 <article class="cocktail-card" data-name="espresso-martini" data-tags="bitter medium-alcohol coffee">
                     <div class="cocktail-image"><img src="images/espresso-martini.jpg" alt="Espresso Martini"></div>
@@ -336,6 +535,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Manhattan -->
                 <article class="cocktail-card" data-name="manhattan" data-tags="bitter rich high-alcohol classic">
                     <div class="cocktail-image"><img src="images/manhattan.jpg" alt="Manhattan"></div>
@@ -351,6 +552,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Daiquiri -->
                 <article class="cocktail-card" data-name="daiquiri" data-tags="sour medium-alcohol classic citrus">
                     <div class="cocktail-image"><img src="images/daiquiri.jpg" alt="Daiquiri"></div>
@@ -366,6 +569,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Tom Collins -->
                 <article class="cocktail-card" data-name="tom-collins" data-tags="refreshing sour medium-alcohol carbonated classic citrus">
                     <div class="cocktail-image"><img src="images/tom-collins.jpg" alt="Tom Collins"></div>
@@ -383,6 +588,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- White Russian -->
                 <article class="cocktail-card" data-name="white-russian" data-tags="sweet medium-alcohol rich coffee">
                     <div class="cocktail-image"><img src="images/white-russian.jpg" alt="White Russian"></div>
@@ -398,6 +605,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Tequila Sunrise -->
                 <article class="cocktail-card" data-name="tequila-sunrise" data-tags="sweet medium-alcohol fruity">
                     <div class="cocktail-image"><img src="images/tequila-sunrise.jpg" alt="Tequila Sunrise"></div>
@@ -412,6 +621,8 @@
                         </div>
                     </div>
                 </article>
+
+
                 <!-- Mai Tai -->
                 <article class="cocktail-card" data-name="mai-tai" data-tags="sour high-alcohol fruity classic citrus">
                     <div class="cocktail-image"><img src="images/mai-tai.jpg" alt="Mai Tai"></div>
@@ -428,13 +639,20 @@
                         </div>
                     </div>
                 </article>
+
             </div>
         </section>
+
     </main>
 
-    <!-- FOOTER -->
+
+    <!-- =========================================
+         5. FOOTER
+         프로젝트 이름을 표시하는 하단 영역
+    ========================================== -->
     <footer class="footer">
         <p>COCKTAIL GUIDE PROJECT</p>
     </footer>
+
 </body>
 </html>
