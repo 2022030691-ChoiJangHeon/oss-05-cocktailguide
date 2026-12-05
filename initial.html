@@ -1,82 +1,50 @@
 
-<!--
-    Cocktail Guide - 초기 화면
-    목적: 사용자가 칵테일 이름과 특징을 검색하고,
-          원하는 칵테일을 쉽게 찾을 수 있도록 구성한 메인 페이지
--->
-
 <!DOCTYPE html>
 <html lang="ko">
 
 <head>
-    <!-- 문서의 기본 설정 -->
     <meta charset="UTF-8">
-
-    <!-- 모바일 기기에서도 화면 크기에 맞게 표시하기 위한 설정 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Cocktail Guide</title>
 
-    <!-- 초기 화면 전용 CSS 파일 연결 -->
     <link rel="stylesheet" href="css/ini.css">
 </head>
 
 <body>
 
-    <!-- =========================================
-         1. HEADER
-         웹페이지 상단 제목 및 프로젝트 이름 표시
-    ========================================== -->
+    <!-- 상단 헤더 -->
     <header class="header">
         <div class="header-inner">
             <h1 class="logo">COCKTAIL GUIDE</h1>
-            <span class="header-label">EXPLORE YOUR TASTE</span>
+            <span class="header-label">취향에 맞는 칵테일을 찾아보세요</span>
         </div>
     </header>
 
-
-    <!-- =========================================
-         2. MAIN
-         웹페이지의 주요 콘텐츠 영역
-    ========================================== -->
     <main class="main-container">
 
-        <!-- 메인 소개 문구 -->
+        <!-- 메인 소개 영역 -->
         <section class="hero">
-            <p class="eyebrow">DISCOVER YOUR DRINK</p>
-            <h2>Find Your Perfect Cocktail.</h2>
-            <p>Discover drinks that match your taste.</p>
+            <p class="eyebrow">나만의 칵테일 찾기</p>
+            <h2>당신에게 어울리는 칵테일을 만나보세요.</h2>
+            <p>다양한 칵테일 중 나의 취향에 맞는 한 잔을 찾아보세요.</p>
         </section>
 
-
-        <!-- =========================================
-             3. FILTER AREA
-             칵테일 이름 및 태그를 이용한 검색 영역
-        ========================================== -->
+        <!-- 검색 및 필터 영역 -->
         <form class="filter-section">
 
-            <!-- 3-1. 칵테일 이름 검색 -->
+            <!-- 칵테일 이름 검색 -->
             <section class="search-section">
 
-                <label for="cocktail-search">Type a Cocktail Name</label>
+                <label for="cocktail-search">칵테일 이름 검색</label>
 
-                <!--
-                    이름 자동완성 입력창
-                    - 사용자가 칵테일 이름을 입력할 수 있음
-                    - list 속성을 통해 datalist와 연결
-                    - autocomplete="off"로 브라우저 자체 자동완성 비활성화
-                -->
                 <input type="text" id="cocktail-search"
                        name="cocktail-search"
                        list="cocktail-suggestions"
                        placeholder="예: Mojito"
                        autocomplete="off">
 
-                <!--
-                    자동완성 후보 목록
-                    - datalist 내부에 등록된 칵테일 이름을 추천
-                    - 실제 카드 필터링은 아래 select 요소가 담당
-                -->
+                <!-- 칵테일 이름 자동완성 목록 -->
                 <datalist id="cocktail-suggestions">
                     <option value="Mojito"></option>
                     <option value="Margarita"></option>
@@ -101,22 +69,15 @@
                 </datalist>
 
                 <p class="search-hint">
-                    검색창은 칵테일 이름 자동완성을 제공합니다. 아래 메뉴에서 이름을 선택하면 해당 칵테일만 볼 수 있습니다.
+                    검색창에 칵테일 이름을 입력하면 자동완성 목록이 표시됩니다.
+                    아래 메뉴에서 칵테일을 선택하면 해당 메뉴만 확인할 수 있습니다.
                 </p>
 
+                <!-- 칵테일 이름 선택 필터 -->
+                <label for="name-filter">칵테일 선택</label>
 
-                <!-- 3-2. 칵테일 이름 선택 필터 -->
-                <label for="name-filter">Filter Cocktail List</label>
-
-                <!--
-                    select 요소를 이용한 이름별 필터
-                    - 각 option의 value는 칵테일 카드의 data-name과 연결됨
-                    - All Cocktails 선택 시 전체 목록 표시
-                    - 개별 칵테일 선택 시 해당 카드만 표시
-                    - 실제 필터링 조건은 CSS 파일(ini.css)에서 구현
-                -->
                 <select id="name-filter" name="name">
-                    <option value="all">All Cocktails</option>
+                    <option value="all">전체 칵테일</option>
                     <option value="mojito">Mojito</option>
                     <option value="margarita">Margarita</option>
                     <option value="cosmopolitan">Cosmopolitan</option>
@@ -138,28 +99,23 @@
                     <option value="tequila-sunrise">Tequila Sunrise</option>
                     <option value="mai-tai">Mai Tai</option>
                 </select>
+
             </section>
 
-
-            <!-- =========================================
-                 3-3. 태그 기반 필터
-                 맛, 알코올 도수, 특징에 따라 칵테일 분류
-            ========================================== -->
+            <!-- 태그 기반 필터 -->
             <section class="tag-section">
 
                 <div class="section-heading">
-                    <h3>Explore by Category</h3>
-                    <span>Multiple Selection</span>
+                    <h3>카테고리별 검색</h3>
+                    <span>여러 항목 선택 가능</span>
                 </div>
 
-
-                <!-- 맛(Taste) 기준 분류 -->
+                <!-- 맛 기준 분류 -->
                 <div class="tag-group">
-                    <h4>Taste</h4>
+                    <h4>맛</h4>
 
                     <div class="tag-list">
 
-                        <!-- 체크박스의 id는 CSS 필터 조건과 연결됨 -->
                         <label class="tag-option">
                             <input type="checkbox" id="tag-refreshing">
                             <span>Refreshing</span>
@@ -188,10 +144,9 @@
                     </div>
                 </div>
 
-
-                <!-- 알코올 도수(Alcohol Level) 기준 분류 -->
+                <!-- 알코올 도수 기준 분류 -->
                 <div class="tag-group">
-                    <h4>Alcohol Level</h4>
+                    <h4>알코올 도수</h4>
 
                     <div class="tag-list">
 
@@ -213,10 +168,9 @@
                     </div>
                 </div>
 
-
-                <!-- 특징(Characteristics) 기준 분류 -->
+                <!-- 칵테일 특징 기준 분류 -->
                 <div class="tag-group">
-                    <h4>Characteristics</h4>
+                    <h4>특징</h4>
 
                     <div class="tag-list">
 
@@ -255,47 +209,26 @@
 
             </section>
 
-
-            <!-- 3-4. 필터 초기화 버튼 -->
+            <!-- 검색 조건 초기화 -->
             <div class="filter-actions">
-
-                <!--
-                    reset 버튼
-                    - form 내부의 입력 요소를 초기 상태로 되돌림
-                    - 선택한 이름 및 태그 필터를 초기화
-                -->
                 <button type="reset" class="reset-button">
-                    Reset Filters
+                    검색 초기화
                 </button>
-
             </div>
 
         </form>
 
-
-        <!-- =========================================
-             4. COCKTAIL LIST
-             총 20종의 칵테일 카드 표시 영역
-        ========================================== -->
+        <!-- 칵테일 목록 -->
         <section class="cocktail-section">
 
             <div class="section-heading">
-                <h3>Cocktail List</h3>
-                <span>20 Cocktails</span>
+                <h3>칵테일 목록</h3>
+                <span>총 20종의 칵테일</span>
             </div>
 
-            <!--
-                칵테일 카드 전체를 담는 Grid 영역
-                - CSS Grid를 이용하여 카드를 배치
-                - 각 카드에는 data-name과 data-tags 속성을 부여
-                - CSS가 해당 속성과 체크박스 상태를 이용해 필터링
-            -->
             <div class="cocktail-grid">
 
-
-                <!-- =====================================
-                     4-1. Mojito
-                ====================================== -->
+                <!-- Mojito -->
                 <article class="cocktail-card"
                          data-name="mojito"
                          data-tags="refreshing sweet medium-alcohol carbonated herbal citrus">
@@ -306,8 +239,8 @@
 
                     <div class="cocktail-info">
                         <h4>Mojito</h4>
-                        <p class="cocktail-description">A refreshing cocktail with mint and lime.</p>
-                        <p class="ingredients">Rum, Mint, Lime, Soda</p>
+                        <p class="cocktail-description">민트와 라임이 어우러진 상쾌한 칵테일입니다.</p>
+                        <p class="ingredients">럼, 민트, 라임, 탄산수</p>
 
                         <div class="card-tags">
                             <span>Refreshing</span>
@@ -320,14 +253,13 @@
                     </div>
                 </article>
 
-
                 <!-- Margarita -->
                 <article class="cocktail-card" data-name="margarita" data-tags="sour medium-alcohol classic citrus">
                     <div class="cocktail-image"><img src="images/margarita.jpg" alt="Margarita"></div>
                     <div class="cocktail-info">
                         <h4>Margarita</h4>
-                        <p class="cocktail-description">A classic cocktail with a sour taste.</p>
-                        <p class="ingredients">Tequila, Lime, Triple Sec</p>
+                        <p class="cocktail-description">새콤한 맛이 특징인 클래식 칵테일입니다.</p>
+                        <p class="ingredients">데킬라, 라임, 트리플 섹</p>
                         <div class="card-tags">
                             <span>Sour</span>
                             <span>Medium Alcohol</span>
@@ -337,14 +269,13 @@
                     </div>
                 </article>
 
-
                 <!-- Cosmopolitan -->
                 <article class="cocktail-card" data-name="cosmopolitan" data-tags="fruity medium-alcohol citrus">
                     <div class="cocktail-image"><img src="images/cosmopolitan.jpg" alt="Cosmopolitan"></div>
                     <div class="cocktail-info">
                         <h4>Cosmopolitan</h4>
-                        <p class="cocktail-description">A fruity cocktail with cranberry flavor.</p>
-                        <p class="ingredients">Vodka, Cranberry Juice, Lime, Triple Sec</p>
+                        <p class="cocktail-description">크랜베리의 과일 향이 돋보이는 칵테일입니다.</p>
+                        <p class="ingredients">보드카, 크랜베리 주스, 라임, 트리플 섹</p>
                         <div class="card-tags">
                             <span>Fruity</span>
                             <span>Medium Alcohol</span>
@@ -353,14 +284,13 @@
                     </div>
                 </article>
 
-
                 <!-- French Connection -->
                 <article class="cocktail-card" data-name="french-connection" data-tags="rich high-alcohol classic">
                     <div class="cocktail-image"><img src="images/french-connection.jpg" alt="French Connection"></div>
                     <div class="cocktail-info">
                         <h4>French Connection</h4>
-                        <p class="cocktail-description">A rich and smooth cocktail combining cognac and amaretto.</p>
-                        <p class="ingredients">Cognac, Amaretto</p>
+                        <p class="cocktail-description">코냑과 아마레토가 어우러진 깊고 부드러운 칵테일입니다.</p>
+                        <p class="ingredients">코냑, 아마레토</p>
                         <div class="card-tags">
                             <span>Rich</span>
                             <span>High Alcohol</span>
@@ -369,14 +299,13 @@
                     </div>
                 </article>
 
-
                 <!-- Piña Colada -->
                 <article class="cocktail-card" data-name="pina-colada" data-tags="sweet medium-alcohol fruity">
                     <div class="cocktail-image"><img src="images/pina-colada.jpg" alt="Piña Colada"></div>
                     <div class="cocktail-info">
                         <h4>Piña Colada</h4>
-                        <p class="cocktail-description">A tropical cocktail with coconut and pineapple.</p>
-                        <p class="ingredients">Rum, Coconut Cream, Pineapple Juice</p>
+                        <p class="cocktail-description">코코넛과 파인애플의 열대 과일 풍미가 특징인 칵테일입니다.</p>
+                        <p class="ingredients">럼, 코코넛 크림, 파인애플 주스</p>
                         <div class="card-tags">
                             <span>Sweet</span>
                             <span>Medium Alcohol</span>
@@ -384,15 +313,14 @@
                         </div>
                     </div>
                 </article>
-
 
                 <!-- Sex on the Beach -->
                 <article class="cocktail-card" data-name="sex-on-the-beach" data-tags="sweet medium-alcohol fruity">
                     <div class="cocktail-image"><img src="images/sex-on-the-beach.jpg" alt="Sex on the Beach"></div>
                     <div class="cocktail-info">
                         <h4>Sex on the Beach</h4>
-                        <p class="cocktail-description">A fruity cocktail with peach and cranberry notes.</p>
-                        <p class="ingredients">Vodka, Peach Schnapps, Orange Juice, Cranberry Juice</p>
+                        <p class="cocktail-description">복숭아와 크랜베리의 과일 향이 어우러진 칵테일입니다.</p>
+                        <p class="ingredients">보드카, 복숭아 리큐르, 오렌지 주스, 크랜베리 주스</p>
                         <div class="card-tags">
                             <span>Sweet</span>
                             <span>Medium Alcohol</span>
@@ -401,14 +329,13 @@
                     </div>
                 </article>
 
-
                 <!-- Long Island Iced Tea -->
                 <article class="cocktail-card" data-name="long-island-iced-tea" data-tags="sweet high-alcohol citrus">
                     <div class="cocktail-image"><img src="images/long-island-iced-tea.jpg" alt="Long Island Iced Tea"></div>
                     <div class="cocktail-info">
                         <h4>Long Island Iced Tea</h4>
-                        <p class="cocktail-description">A strong mixed cocktail balanced with cola and citrus.</p>
-                        <p class="ingredients">Vodka, Gin, Rum, Tequila, Triple Sec, Cola</p>
+                        <p class="cocktail-description">콜라와 시트러스 풍미가 어우러진 강렬한 칵테일입니다.</p>
+                        <p class="ingredients">보드카, 진, 럼, 데킬라, 트리플 섹, 콜라</p>
                         <div class="card-tags">
                             <span>Sweet</span>
                             <span>High Alcohol</span>
@@ -417,14 +344,13 @@
                     </div>
                 </article>
 
-
                 <!-- Moscow Mule -->
                 <article class="cocktail-card" data-name="moscow-mule" data-tags="refreshing medium-alcohol carbonated citrus">
                     <div class="cocktail-image"><img src="images/moscow-mule.jpg" alt="Moscow Mule"></div>
                     <div class="cocktail-info">
                         <h4>Moscow Mule</h4>
-                        <p class="cocktail-description">A crisp cocktail with ginger beer and lime.</p>
-                        <p class="ingredients">Vodka, Ginger Beer, Lime</p>
+                        <p class="cocktail-description">진저비어와 라임이 어우러진 깔끔하고 청량한 칵테일입니다.</p>
+                        <p class="ingredients">보드카, 진저비어, 라임</p>
                         <div class="card-tags">
                             <span>Refreshing</span>
                             <span>Medium Alcohol</span>
@@ -434,14 +360,13 @@
                     </div>
                 </article>
 
-
                 <!-- Gin Fizz -->
                 <article class="cocktail-card" data-name="gin-fizz" data-tags="refreshing sour medium-alcohol carbonated classic citrus">
                     <div class="cocktail-image"><img src="images/gin-fizz.jpg" alt="Gin Fizz"></div>
                     <div class="cocktail-info">
                         <h4>Gin Fizz</h4>
-                        <p class="cocktail-description">A light and fizzy gin cocktail with fresh lemon.</p>
-                        <p class="ingredients">Gin, Lemon Juice, Sugar Syrup, Soda Water</p>
+                        <p class="cocktail-description">신선한 레몬과 탄산의 청량감이 돋보이는 진 칵테일입니다.</p>
+                        <p class="ingredients">진, 레몬 주스, 설탕 시럽, 탄산수</p>
                         <div class="card-tags">
                             <span>Refreshing</span>
                             <span>Sour</span>
@@ -453,14 +378,13 @@
                     </div>
                 </article>
 
-
                 <!-- Aperol Spritz -->
                 <article class="cocktail-card" data-name="aperol-spritz" data-tags="bitter low-alcohol carbonated citrus">
                     <div class="cocktail-image"><img src="images/aperol-spritz.jpg" alt="Aperol Spritz"></div>
                     <div class="cocktail-info">
                         <h4>Aperol Spritz</h4>
-                        <p class="cocktail-description">A sparkling aperitif with bittersweet orange notes.</p>
-                        <p class="ingredients">Aperol, Prosecco, Soda Water</p>
+                        <p class="cocktail-description">오렌지의 쌉쌀하고 달콤한 풍미를 지닌 스파클링 칵테일입니다.</p>
+                        <p class="ingredients">아페롤, 프로세코, 탄산수</p>
                         <div class="card-tags">
                             <span>Bitter</span>
                             <span>Low Alcohol</span>
@@ -470,14 +394,13 @@
                     </div>
                 </article>
 
-
                 <!-- Old Fashioned -->
                 <article class="cocktail-card" data-name="old-fashioned" data-tags="bitter rich high-alcohol classic">
                     <div class="cocktail-image"><img src="images/old-fashioned.jpg" alt="Old Fashioned"></div>
                     <div class="cocktail-info">
                         <h4>Old Fashioned</h4>
-                        <p class="cocktail-description">A traditional whiskey-based cocktail with bitters.</p>
-                        <p class="ingredients">Whiskey, Sugar, Bitters</p>
+                        <p class="cocktail-description">비터스의 풍미를 더한 전통적인 위스키 칵테일입니다.</p>
+                        <p class="ingredients">위스키, 설탕, 비터스</p>
                         <div class="card-tags">
                             <span>Bitter</span>
                             <span>Rich</span>
@@ -487,14 +410,13 @@
                     </div>
                 </article>
 
-
                 <!-- Whiskey Sour -->
                 <article class="cocktail-card" data-name="whiskey-sour" data-tags="sour medium-alcohol classic citrus">
                     <div class="cocktail-image"><img src="images/whiskey-sour.jpg" alt="Whiskey Sour"></div>
                     <div class="cocktail-info">
                         <h4>Whiskey Sour</h4>
-                        <p class="cocktail-description">A balanced whiskey cocktail with a bright citrus taste.</p>
-                        <p class="ingredients">Whiskey, Lemon Juice, Sugar Syrup</p>
+                        <p class="cocktail-description">상큼한 시트러스 풍미와 위스키의 균형이 특징인 칵테일입니다.</p>
+                        <p class="ingredients">위스키, 레몬 주스, 설탕 시럽</p>
                         <div class="card-tags">
                             <span>Sour</span>
                             <span>Medium Alcohol</span>
@@ -504,14 +426,13 @@
                     </div>
                 </article>
 
-
                 <!-- Negroni -->
                 <article class="cocktail-card" data-name="negroni" data-tags="bitter high-alcohol classic">
                     <div class="cocktail-image"><img src="images/negroni.jpg" alt="Negroni"></div>
                     <div class="cocktail-info">
                         <h4>Negroni</h4>
-                        <p class="cocktail-description">A bold and bittersweet classic Italian cocktail.</p>
-                        <p class="ingredients">Gin, Campari, Sweet Vermouth</p>
+                        <p class="cocktail-description">쌉쌀하면서도 깊은 풍미가 특징인 이탈리아 클래식 칵테일입니다.</p>
+                        <p class="ingredients">진, 캄파리, 스위트 베르무트</p>
                         <div class="card-tags">
                             <span>Bitter</span>
                             <span>High Alcohol</span>
@@ -520,14 +441,13 @@
                     </div>
                 </article>
 
-
                 <!-- Espresso Martini -->
                 <article class="cocktail-card" data-name="espresso-martini" data-tags="bitter medium-alcohol coffee">
                     <div class="cocktail-image"><img src="images/espresso-martini.jpg" alt="Espresso Martini"></div>
                     <div class="cocktail-info">
                         <h4>Espresso Martini</h4>
-                        <p class="cocktail-description">A coffee-forward cocktail with a smooth finish.</p>
-                        <p class="ingredients">Vodka, Coffee Liqueur, Espresso</p>
+                        <p class="cocktail-description">커피의 진한 풍미와 부드러운 맛이 어우러진 칵테일입니다.</p>
+                        <p class="ingredients">보드카, 커피 리큐르, 에스프레소</p>
                         <div class="card-tags">
                             <span>Bitter</span>
                             <span>Medium Alcohol</span>
@@ -536,14 +456,13 @@
                     </div>
                 </article>
 
-
                 <!-- Manhattan -->
                 <article class="cocktail-card" data-name="manhattan" data-tags="bitter rich high-alcohol classic">
                     <div class="cocktail-image"><img src="images/manhattan.jpg" alt="Manhattan"></div>
                     <div class="cocktail-info">
                         <h4>Manhattan</h4>
-                        <p class="cocktail-description">A spirit-forward classic with whiskey and vermouth.</p>
-                        <p class="ingredients">Whiskey, Sweet Vermouth, Bitters</p>
+                        <p class="cocktail-description">위스키와 베르무트가 어우러진 깊은 풍미의 클래식 칵테일입니다.</p>
+                        <p class="ingredients">위스키, 스위트 베르무트, 비터스</p>
                         <div class="card-tags">
                             <span>Bitter</span>
                             <span>Rich</span>
@@ -553,14 +472,13 @@
                     </div>
                 </article>
 
-
                 <!-- Daiquiri -->
                 <article class="cocktail-card" data-name="daiquiri" data-tags="sour medium-alcohol classic citrus">
                     <div class="cocktail-image"><img src="images/daiquiri.jpg" alt="Daiquiri"></div>
                     <div class="cocktail-info">
                         <h4>Daiquiri</h4>
-                        <p class="cocktail-description">A balanced cocktail with rum and lime.</p>
-                        <p class="ingredients">Rum, Lime Juice, Sugar</p>
+                        <p class="cocktail-description">럼과 라임의 상큼한 맛이 조화를 이루는 칵테일입니다.</p>
+                        <p class="ingredients">럼, 라임 주스, 설탕</p>
                         <div class="card-tags">
                             <span>Sour</span>
                             <span>Medium Alcohol</span>
@@ -570,14 +488,13 @@
                     </div>
                 </article>
 
-
                 <!-- Tom Collins -->
                 <article class="cocktail-card" data-name="tom-collins" data-tags="refreshing sour medium-alcohol carbonated classic citrus">
                     <div class="cocktail-image"><img src="images/tom-collins.jpg" alt="Tom Collins"></div>
                     <div class="cocktail-info">
                         <h4>Tom Collins</h4>
-                        <p class="cocktail-description">A tall and refreshing gin cocktail with lemon and soda.</p>
-                        <p class="ingredients">Gin, Lemon Juice, Sugar Syrup, Soda Water</p>
+                        <p class="cocktail-description">진과 레몬, 탄산수가 어우러진 길고 상쾌한 칵테일입니다.</p>
+                        <p class="ingredients">진, 레몬 주스, 설탕 시럽, 탄산수</p>
                         <div class="card-tags">
                             <span>Refreshing</span>
                             <span>Sour</span>
@@ -589,14 +506,13 @@
                     </div>
                 </article>
 
-
                 <!-- White Russian -->
                 <article class="cocktail-card" data-name="white-russian" data-tags="sweet medium-alcohol rich coffee">
                     <div class="cocktail-image"><img src="images/white-russian.jpg" alt="White Russian"></div>
                     <div class="cocktail-info">
                         <h4>White Russian</h4>
-                        <p class="cocktail-description">A creamy cocktail combining vodka and coffee liqueur.</p>
-                        <p class="ingredients">Vodka, Coffee Liqueur, Cream</p>
+                        <p class="cocktail-description">보드카와 커피 리큐르가 어우러진 부드럽고 크리미한 칵테일입니다.</p>
+                        <p class="ingredients">보드카, 커피 리큐르, 크림</p>
                         <div class="card-tags">
                             <span>Sweet</span>
                             <span>Medium Alcohol</span>
@@ -606,14 +522,13 @@
                     </div>
                 </article>
 
-
                 <!-- Tequila Sunrise -->
                 <article class="cocktail-card" data-name="tequila-sunrise" data-tags="sweet medium-alcohol fruity">
                     <div class="cocktail-image"><img src="images/tequila-sunrise.jpg" alt="Tequila Sunrise"></div>
                     <div class="cocktail-info">
                         <h4>Tequila Sunrise</h4>
-                        <p class="cocktail-description">A colorful tequila cocktail with orange and grenadine.</p>
-                        <p class="ingredients">Tequila, Orange Juice, Grenadine</p>
+                        <p class="cocktail-description">오렌지와 그레나딘이 만들어 내는 화려한 색감의 칵테일입니다.</p>
+                        <p class="ingredients">데킬라, 오렌지 주스, 그레나딘 시럽</p>
                         <div class="card-tags">
                             <span>Sweet</span>
                             <span>Medium Alcohol</span>
@@ -622,14 +537,13 @@
                     </div>
                 </article>
 
-
                 <!-- Mai Tai -->
                 <article class="cocktail-card" data-name="mai-tai" data-tags="sour high-alcohol fruity classic citrus">
                     <div class="cocktail-image"><img src="images/mai-tai.jpg" alt="Mai Tai"></div>
                     <div class="cocktail-info">
                         <h4>Mai Tai</h4>
-                        <p class="cocktail-description">A rum-based tropical cocktail with citrus and almond notes.</p>
-                        <p class="ingredients">Rum, Orange Curaçao, Lime Juice, Orgeat Syrup</p>
+                        <p class="cocktail-description">시트러스와 아몬드의 풍미가 어우러진 럼 베이스의 열대 칵테일입니다.</p>
+                        <p class="ingredients">럼, 오렌지 큐라소, 라임 주스, 오르자 시럽</p>
                         <div class="card-tags">
                             <span>Sour</span>
                             <span>High Alcohol</span>
@@ -645,13 +559,9 @@
 
     </main>
 
-
-    <!-- =========================================
-         5. FOOTER
-         프로젝트 이름을 표시하는 하단 영역
-    ========================================== -->
+    <!-- 하단 영역 -->
     <footer class="footer">
-        <p>COCKTAIL GUIDE PROJECT</p>
+        <p>COCKTAIL GUIDE 프로젝트</p>
     </footer>
 
 </body>
