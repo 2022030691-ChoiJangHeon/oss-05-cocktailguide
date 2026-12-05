@@ -1,0 +1,416 @@
+/* ini */
+
+/* ========================================
+   1. 기본 설정
+======================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F5F3EE;
+    color: #253B40;
+}
+
+/* ========================================
+   2. HEADER
+======================================== */
+.header {
+    background-color: #182D35;
+    color: white;
+    padding: 24px 6%;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 21px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.header-label {
+    color: #D7B77B;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* ========================================
+   3. MAIN
+======================================== */
+.main-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 6%;
+}
+
+/* ========================================
+   4. HERO
+======================================== */
+.hero {
+    margin-bottom: 40px;
+}
+
+.eyebrow {
+    color: #A17C45;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin: 12px 0;
+    line-height: 1.2;
+}
+
+.hero > p:last-child {
+    color: #778481;
+    font-size: 15px;
+}
+
+/* ========================================
+   5. NAME FILTER
+======================================== */
+.search-section {
+    margin-bottom: 35px;
+}
+
+.search-section label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.search-section select,
+.search-section input[list] {
+    width: 100%;
+    padding: 16px;
+    background-color: white;
+    color: #405451;
+    border: 1px solid #D9DCD6;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: text;
+    outline: none;
+}
+
+.search-section select:focus,
+.search-section input[list]:focus {
+    border-color: #52766B;
+}
+
+.search-hint {
+    color: #778481;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 8px 0 0;
+}
+
+/* ========================================
+   6. SECTION HEADING
+======================================== */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section-heading h3 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.section-heading span {
+    font-size: 12px;
+    color: #778481;
+}
+
+/* ========================================
+   7. TAG FILTER
+======================================== */
+.tag-section {
+    margin-bottom: 25px;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.tag-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.tag-option span {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #D9DCD6;
+    border-radius: 30px;
+    background-color: white;
+    color: #405451;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.tag-option:hover span {
+    border-color: #52766B;
+}
+
+.tag-option input:checked + span {
+    background-color: #294D48;
+    color: white;
+    border-color: #294D48;
+}
+
+.tag-option input:focus-visible + span {
+    outline: 2px solid #A17C45;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   8. RESET BUTTON
+======================================== */
+.filter-actions {
+    margin-bottom: 45px;
+}
+
+.reset-button {
+    margin-top: 15px;
+    padding: 7px 12px;
+    border: none;
+    background: transparent;
+    color: #778481;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    color: #294D48;
+}
+
+/* ========================================
+   9. COCKTAIL GRID
+======================================== */
+.cocktail-section {
+    margin-bottom: 50px;
+}
+
+.cocktail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* ========================================
+   10. COCKTAIL CARD
+======================================== */
+.cocktail-card {
+    background-color: white;
+    border: 1px solid #E6E4DE;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cocktail-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ========================================
+   11. COCKTAIL IMAGE
+======================================== */
+.cocktail-image {
+    height: 145px;
+    background: #182D35;
+    overflow: hidden;
+}
+
+.cocktail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* ========================================
+   12. COCKTAIL INFO
+======================================== */
+.cocktail-info {
+    padding: 16px;
+}
+
+.cocktail-info h4 {
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.cocktail-description {
+    color: #778481;
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 36px;
+}
+
+.ingredients {
+    color: #536762;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   13. CARD TAGS
+======================================== */
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 14px;
+}
+
+.card-tags span {
+    background-color: #F0F3EE;
+    color: #527066;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+/* ========================================
+   14. NAME FILTER LOGIC
+======================================== */
+body:has(#name-filter option[value="mojito"]:checked) .cocktail-card:not([data-name="mojito"]),
+body:has(#name-filter option[value="margarita"]:checked) .cocktail-card:not([data-name="margarita"]),
+body:has(#name-filter option[value="cosmopolitan"]:checked) .cocktail-card:not([data-name="cosmopolitan"]),
+body:has(#name-filter option[value="french-connection"]:checked) .cocktail-card:not([data-name="french-connection"]),
+body:has(#name-filter option[value="pina-colada"]:checked) .cocktail-card:not([data-name="pina-colada"]),
+body:has(#name-filter option[value="sex-on-the-beach"]:checked) .cocktail-card:not([data-name="sex-on-the-beach"]),
+body:has(#name-filter option[value="long-island-iced-tea"]:checked) .cocktail-card:not([data-name="long-island-iced-tea"]),
+body:has(#name-filter option[value="moscow-mule"]:checked) .cocktail-card:not([data-name="moscow-mule"]),
+body:has(#name-filter option[value="gin-fizz"]:checked) .cocktail-card:not([data-name="gin-fizz"]),
+body:has(#name-filter option[value="aperol-spritz"]:checked) .cocktail-card:not([data-name="aperol-spritz"]),
+body:has(#name-filter option[value="old-fashioned"]:checked) .cocktail-card:not([data-name="old-fashioned"]),
+body:has(#name-filter option[value="whiskey-sour"]:checked) .cocktail-card:not([data-name="whiskey-sour"]),
+body:has(#name-filter option[value="negroni"]:checked) .cocktail-card:not([data-name="negroni"]),
+body:has(#name-filter option[value="espresso-martini"]:checked) .cocktail-card:not([data-name="espresso-martini"]),
+body:has(#name-filter option[value="manhattan"]:checked) .cocktail-card:not([data-name="manhattan"]),
+body:has(#name-filter option[value="daiquiri"]:checked) .cocktail-card:not([data-name="daiquiri"]),
+body:has(#name-filter option[value="tom-collins"]:checked) .cocktail-card:not([data-name="tom-collins"]),
+body:has(#name-filter option[value="white-russian"]:checked) .cocktail-card:not([data-name="white-russian"]),
+body:has(#name-filter option[value="tequila-sunrise"]:checked) .cocktail-card:not([data-name="tequila-sunrise"]),
+body:has(#name-filter option[value="mai-tai"]:checked) .cocktail-card:not([data-name="mai-tai"]) {
+    display: none;
+}
+
+/* ========================================
+   15. TAG FILTER LOGIC
+   Multiple selections are combined as AND.
+======================================== */
+body:has(#tag-refreshing:checked) .cocktail-card:not([data-tags~="refreshing"]),
+body:has(#tag-sweet:checked) .cocktail-card:not([data-tags~="sweet"]),
+body:has(#tag-sour:checked) .cocktail-card:not([data-tags~="sour"]),
+body:has(#tag-bitter:checked) .cocktail-card:not([data-tags~="bitter"]),
+body:has(#tag-rich:checked) .cocktail-card:not([data-tags~="rich"]),
+body:has(#tag-low-alcohol:checked) .cocktail-card:not([data-tags~="low-alcohol"]),
+body:has(#tag-medium-alcohol:checked) .cocktail-card:not([data-tags~="medium-alcohol"]),
+body:has(#tag-high-alcohol:checked) .cocktail-card:not([data-tags~="high-alcohol"]),
+body:has(#tag-fruity:checked) .cocktail-card:not([data-tags~="fruity"]),
+body:has(#tag-carbonated:checked) .cocktail-card:not([data-tags~="carbonated"]),
+body:has(#tag-herbal:checked) .cocktail-card:not([data-tags~="herbal"]),
+body:has(#tag-coffee:checked) .cocktail-card:not([data-tags~="coffee"]),
+body:has(#tag-classic:checked) .cocktail-card:not([data-tags~="classic"]),
+body:has(#tag-citrus:checked) .cocktail-card:not([data-tags~="citrus"]) {
+    display: none;
+}
+
+/* ========================================
+   16. TAG GROUPS
+======================================== */
+.tag-group {
+    margin: 18px 0 22px;
+}
+
+.tag-group h4 {
+    color: #778481;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   18. TABLET RESPONSIVE
+======================================== */
+@media (max-width: 800px) {
+    .cocktail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+}
+
+/* ========================================
+   19. MOBILE RESPONSIVE
+======================================== */
+@media (max-width: 480px) {
+    .header-label {
+        display: none;
+    }
+
+    .main-container {
+        padding: 30px 5%;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .cocktail-grid {
+        gap: 12px;
+    }
+
+    .cocktail-info {
+        padding: 12px;
+    }
+}
+
+
+/* ========================================
+   16. FOOTER
+======================================== */
+.footer {
+    width: 100%;
+    padding: 28px 20px;
+    text-align: center;
+    background-color: #182D35;
+    color: #FFFFFF;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
