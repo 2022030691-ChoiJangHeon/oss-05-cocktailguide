@@ -1,24 +1,213 @@
+
 /* =========================================
-   1. 전체 색상(4톤) 선정 및 변수 등록
+   1. 전체 색상 설정 및 변수 등록
    ========================================= */
+
 :root {
-  /* 네이비 & 파스텔 하늘색 테마 */
   --bg-color: #101B2D;        /* 전체 배경: 딥 네이비 */
   --surface-color: #243D59;   /* 카드 배경: 딥 블루 */
-  --primary-color: #FF8C00;   /* 강조 색상: 선명한 오렌지 */
+  --primary-color: #E8D5B7;   /* 강조 색상: 밝은 베이지 */
   --secondary-color: #B7DDF2; /* 보조 색상: 파스텔 하늘색 */
 
-  /* 기본 글자 색상 */
-  --text-main: #F5F0E6;       /* 아이보리 */
-  --text-sub: #C1C5CC;        /* 밝은 회색 */
+  --text-main: #F5F0E6;       /* 기본 글자: 아이보리 */
+  --text-sub: #C1C5CC;        /* 보조 글자: 밝은 회색 */
+}
 
-  /* [참고: 추가 색상 조합]
-  --bg-color: #FAF9F6;        (아이보리/오프화이트)
-  --surface-color: #FFFFFF;   (순백색 카드 배경)
-  --primary-color: #A47551;   /* 강조 색상: 우드 브라운 */
-  --primary-color: #E8D5B7;   /* 강조 색상: 밝은 베이지 */
-  --secondary-color: #3D405B; (딥 네이비)
-  --text-main: #222222;
-  --text-sub: #666666;
-  */
+/* =========================================
+   2. 기본 스타일
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* =========================================
+   3. 전체 콘텐츠 영역
+   ========================================= */
+
+.cocktail-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+/* =========================================
+   4. 칵테일 태그
+   ========================================= */
+
+.cocktail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background-color: var(--surface-color);
+  color: var(--secondary-color);
+  font-size: 13px;
+}
+
+/* =========================================
+   5. 뒤로가기 버튼
+   ========================================= */
+
+.navigation {
+  margin-bottom: 25px;
+}
+
+.back-button {
+  color: var(--text-sub);
+  font-size: 14px;
+}
+
+.back-button:hover {
+  color: var(--primary-color);
+}
+
+/* =========================================
+   6. 칵테일 제목
+   ========================================= */
+
+.cocktail-header {
+  margin-bottom: 35px;
+}
+
+.cocktail-header h1 {
+  margin: 0 0 8px;
+  color: var(--text-main);
+  font-size: 36px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 16px;
+}
+
+/* =========================================
+   7. 칵테일 설명 및 이미지
+   ========================================= */
+
+.cocktail-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.cocktail-description,
+.cocktail-image {
+  flex: 1;
+  min-width: 0;
+}
+
+.cocktail-description h2 {
+  color: var(--secondary-color);
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.cocktail-description p {
+  color: var(--text-main);
+  margin-bottom: 15px;
+  line-height: 1.8;
+}
+
+/* 이미지 영역 */
+
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-color);
+  color: var(--text-sub);
+  border-radius: 12px;
+}
+
+/* =========================================
+   8. 동영상 및 외부 링크
+   ========================================= */
+
+.cocktail-media {
+  margin-top: 40px;
+}
+
+.cocktail-media h2 {
+  color: var(--secondary-color);
+  margin-bottom: 20px;
+}
+
+.video-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-color);
+  color: var(--text-sub);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.reference-link {
+  display: inline-block;
+  color: var(--primary-color);
+  margin-top: 10px;
+}
+
+.reference-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   9. 모바일 반응형 디자인
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .cocktail-container {
+    width: 90%;
+    padding: 25px 0;
+  }
+
+  .cocktail-header h1 {
+    font-size: 28px;
+  }
+
+  .cocktail-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .cocktail-description,
+  .cocktail-image {
+    width: 100%;
+  }
+
+  .cocktail-description h2 {
+    font-size: 21px;
+  }
 }
