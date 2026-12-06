@@ -263,6 +263,12 @@ body {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
+.cocktail-card:link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
 /* ========================================
    11. COCKTAIL IMAGE
    - 카드 이미지 영역의 높이를 일정하게 유지
